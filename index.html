@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Clock</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="clock">
+        <header class="clock__head">
+            <p class="clock__eyebrow">World Clock</p>
+            <div class="clock__tools">
+                <button id="fmtBtn" class="chip" type="button" title="Ganti format jam">24h</button>
+                <button id="themeBtn" class="chip" type="button" title="Ganti tema" aria-label="Ganti tema">◐</button>
+                <div class="clock__select">
+                    <select id="countrySelect" aria-label="Pilih zona waktu">
+                        <option value="Asia/Jakarta">Jakarta · WIB</option>
+                        <option value="Asia/Makassar">Makassar · WITA</option>
+                        <option value="Asia/Jayapura">Jayapura · WIT</option>
+                        <option value="Asia/Tokyo">Tokyo</option>
+                        <option value="Asia/Seoul">Seoul</option>
+                        <option value="Asia/Shanghai">Shanghai</option>
+                        <option value="Asia/Singapore">Singapura</option>
+                        <option value="Asia/Kuala_Lumpur">Kuala Lumpur</option>
+                        <option value="Asia/Bangkok">Bangkok</option>
+                        <option value="Asia/Dubai">Dubai</option>
+                        <option value="Asia/Kolkata">Kolkata</option>
+                        <option value="Europe/London">London</option>
+                        <option value="Europe/Paris">Paris</option>
+                        <option value="Europe/Berlin">Berlin</option>
+                        <option value="America/New_York">New York</option>
+                        <option value="America/Los_Angeles">Los Angeles</option>
+                        <option value="Australia/Sydney">Sydney</option>
+                        <option value="Pacific/Auckland">Auckland</option>
+                        <option value="Africa/Cairo">Cairo</option>
+                        <option value="Africa/Johannesburg">Johannesburg</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <section class="clock__display">
+            <button class="clock__time" id="timeBtn" type="button" title="Klik untuk salin waktu">
+                <span id="time">--:--</span><span class="clock__seconds" id="seconds">--</span>
+            </button>
+            <p class="clock__date" id="date">--- · -- --- ----</p>
+
+            <div class="daybar" title="Progres hari (00:00 – 24:00)">
+                <div class="daybar__fill" id="dayFill"></div>
+                <div class="daybar__marker" id="dayMarker"></div>
+            </div>
+        </section>
+
+        <footer class="clock__meta">
+            <div class="meta">
+                <span class="meta__label">Zona</span>
+                <span class="meta__value" id="timezoneName">—</span>
+            </div>
+            <div class="meta">
+                <span class="meta__label">Offset</span>
+                <span class="meta__value" id="utcOffset">—</span>
+            </div>
+            <div class="meta">
+                <span class="meta__label">Periode</span>
+                <span class="meta__value" id="period">—</span>
+            </div>
+            <div class="meta">
+                <span class="meta__label">Hari ke-</span>
+                <span class="meta__value" id="dayOfYear">—</span>
+            </div>
+        </footer>
+
+        <section class="board">
+            <div class="board__head">
+                <span class="board__title">Kota Tersimpan</span>
+                <button id="addBtn" class="chip chip--accent" type="button">+ Tambah</button>
+            </div>
+            <ul class="board__list" id="boardList"></ul>
+        </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+</body>
+</html>
